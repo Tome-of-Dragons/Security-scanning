@@ -1,14 +1,14 @@
-"""Synthetic CodeQL demo: intentionally hash fake password data with MD5."""
+"""Synthetic CodeQL demo using a modern hash on non-sensitive sample data."""
 
 import hashlib
 
-DEMO_ONLY_PASSWORD = "synthetic-password-not-a-credential"
+DEMO_MESSAGE = b"GHAS demo only"
 
 
-def demo_password_digest(password: str) -> str:
-    """Return an intentionally weak digest of synthetic demo input."""
-    return hashlib.md5(password.encode("utf-8")).hexdigest()
+def demo_digest(message: bytes) -> str:
+    """Return a SHA-256 digest for non-sensitive demonstration data."""
+    return hashlib.sha256(message).hexdigest()
 
 
 if __name__ == "__main__":
-    print(demo_password_digest(DEMO_ONLY_PASSWORD))
+    print(demo_digest(DEMO_MESSAGE))

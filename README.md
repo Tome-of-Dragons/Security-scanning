@@ -3,9 +3,9 @@
 ## GitHub Advanced Security demo
 
 This repository contains a small, synthetic CodeQL example.
-`code_scanning_demo.py` hashes a clearly fake password-like value with MD5 to
-trigger CodeQL's weak-sensitive-data-hashing query. It does not process real
-credentials or provide an authentication service.
+`code_scanning_demo.py` uses SHA-256 on non-sensitive sample data and avoids
+weak password hashing. It does not process credentials or provide an
+authentication service.
 
 ### Run the example
 
@@ -23,8 +23,8 @@ the default setup, enable it there. Do not add a separate CodeQL Actions
 workflow while default setup is enabled, because the two configurations
 conflict. The alert may be classified as a warning rather than an error.
 
-This example intentionally demonstrates a weak hash; do not copy it into
-security-sensitive code.
+For password storage in real applications, use a dedicated password hash such
+as Argon2, scrypt, or bcrypt rather than a fast general-purpose hash.
 
 ### Secret-scanning demo
 
@@ -43,4 +43,5 @@ the test-only value in GitHub; never bypass protection for a real credential.
 install this fixture. Dependabot alerts and security updates are enabled, and
 the default branch currently has open Dependabot alerts for this dependency.
 
-The MD5 call in `demo_password_digest` is the intended CodeQL demo finding.
+The code-scanning example is intentionally kept free of the weak-hash finding;
+the separate secret-scanning and Dependabot fixtures remain for GHAS demos.
