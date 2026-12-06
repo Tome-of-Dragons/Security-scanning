@@ -30,11 +30,14 @@ as Argon2, scrypt, or bcrypt rather than a fast general-purpose hash.
 ### Secret-scanning demo
 
 `demo/fake-secrets.env.example` contains a dummy token documented by GitHub for
-testing secret scanning; it grants no access. Secret scanning is enabled, while
-push protection depends on repository and account settings. To demonstrate
-push protection, attempt a push with it enabled and cancel the blocked push.
-To create a persistent alert, an authorized maintainer must explicitly allow
-the test-only value in GitHub; never bypass protection for a real credential.
+testing secret scanning; it grants no access. `demo/generic-secrets.example`
+contains a deliberately invalid PEM-shaped value and a database URL on the
+reserved `.invalid` domain to demonstrate generic secret patterns. None of
+these values are credentials or should be used to connect to a service.
+
+Secret scanning and generic-pattern detection are enabled. Push protection can
+block demo values; do not bypass it for any real credential. Review findings
+under **Security → Secret scanning**.
 
 ### Dependabot demo
 
