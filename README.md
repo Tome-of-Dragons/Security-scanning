@@ -2,10 +2,11 @@
 
 ## GitHub Advanced Security demo
 
-This repository contains a small, synthetic CodeQL example.
-`code_scanning_demo.py` uses SHA-256 on non-sensitive sample data and avoids
-weak password hashing. It does not process credentials or provide an
-authentication service.
+This repository contains a safe SHA-256 example and a separate, clearly labeled
+CodeQL finding fixture. `code_scanning_demo.py` uses SHA-256 on non-sensitive
+sample data. `codeql_finding_demo.py` intentionally hashes a synthetic,
+non-credential string with MD5 so CodeQL can report
+`py/weak-sensitive-data-hashing`. Neither file is an authentication service.
 
 ### Run the example
 
@@ -43,5 +44,5 @@ the test-only value in GitHub; never bypass protection for a real credential.
 install this fixture. Dependabot alerts and security updates are enabled, and
 the default branch currently has open Dependabot alerts for this dependency.
 
-The code-scanning example is intentionally kept free of the weak-hash finding;
-the separate secret-scanning and Dependabot fixtures remain for GHAS demos.
+The weak-hash finding is intentionally isolated in `codeql_finding_demo.py`;
+the other demo fixtures remain separate.
