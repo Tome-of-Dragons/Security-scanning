@@ -31,9 +31,10 @@ as Argon2, scrypt, or bcrypt rather than a fast general-purpose hash.
 
 `demo/fake-secrets.env.example` contains a dummy token documented by GitHub for
 testing secret scanning; it grants no access. `demo/generic-secrets.example`
-contains a deliberately invalid PEM-shaped value and a database URL on the
-reserved `.invalid` domain to demonstrate generic secret patterns. None of
-these values are credentials or should be used to connect to a service.
+contains a deliberately invalid PEM-shaped value, a database URL on the
+reserved `.invalid` domain, and a synthetic bearer-token example to demonstrate
+generic secret patterns. None of these values are real credentials or are used
+to connect to a service.
 
 Secret scanning and generic-pattern detection are enabled. Push protection can
 block demo values; do not bypass it for any real credential. Review findings
